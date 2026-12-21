@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="CourtMix for iPhone and Apple Watch. Balanced pickleball round robins, padel Americano brackets, and a zero-install QR live scoreboard.">
+  <title>CourtMix - Open Play Courts &amp; Watch Scorekeeper</title>
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    .editorial-hero {
+      padding: 64px 0 48px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .editorial-kicker {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin: 0 0 12px;
+    }
+
+    .editorial-hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(34px, 4.5vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -0.032em;
+      font-weight: 720;
+      color: var(--ink);
+    }
+
+    .editorial-lead {
+      font-size: 18px;
+      line-height: 1.56;
+      color: var(--ink-secondary);
+      margin: 0 0 26px;
+      max-width: 500px;
+    }
+
+    .editorial-chapters {
+      border-top: 1.5px solid var(--ink);
+      margin-top: 12px;
+    }
+
+    .chapter-row {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-num {
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+
+    .chapter-title {
+      font-size: 19px;
+      font-weight: 680;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .chapter-body p {
+      margin: 0 0 12px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 580px;
+    }
+
+    .chapter-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .pricing-editorial {
+      padding: 44px 0 20px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+    }
+
+    .price-ledger {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price-row:last-child {
+      border-bottom: none;
+    }
+
+    .price-row-name {
+      font-size: 16px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .price-row-desc {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+    }
+
+    .price-row-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-row-val span {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 800px) {
+      .editorial-hero,
+      .chapter-row,
+      .pricing-editorial {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .editorial-hero {
+        padding: 40px 0 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#0D5C46"/>
+          <rect x="6" y="5" width="20" height="22" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+          <line x1="5" y1="16" x2="27" y2="16" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="6" y1="11.5" x2="26" y2="11.5" stroke="#FFFFFF" stroke-width="1.5"/>
+          <line x1="6" y1="20.5" x2="26" y2="20.5" stroke="#FFFFFF" stroke-width="1.5"/>
+          <line x1="16" y1="5" x2="16" y2="11.5" stroke="#FFFFFF" stroke-width="1.5"/>
+          <line x1="16" y1="20.5" x2="16" y2="27" stroke="#FFFFFF" stroke-width="1.5"/>
+          <circle cx="23.5" cy="8.2" r="3.4" fill="#EAB308"/>
+        </svg>
+        <span>CourtMix</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./board.html">Live Board Demo</a>
+        <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="editorial-hero">
+      <div>
+        <p class="editorial-kicker">For iPhone &amp; Apple Watch</p>
+        <h1>Open play without the whiteboard chaos.</h1>
+        <p class="editorial-lead">
+          CourtMix runs balanced pickleball round robins and padel Americano or Mexicano sessions in a tap. Fourteen players show up for three courts, two arrive late, and everyone still gets fair rest and fresh partners.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://apps.apple.com/us/app/courtmix">Download on the App Store</a>
+          <a class="btn btn-secondary" href="./board.html">See a Live Court Board</a>
+        </div>
+        <p class="hero-note">Free on 1 court forever. Requires iOS 18 or later.</p>
+      </div>
+
+      <div class="mock-board tabular" aria-label="Sample Round 4 bracket">
+        <div class="mock-top">
+          <div>
+            <div class="mock-kicker">Saturday Park &middot; 14 Players</div>
+            <div class="mock-round">Round 4</div>
+          </div>
+          <span style="font-size:13px; color:var(--ink-muted); font-weight:500;">Pickleball 11 pts</span>
+        </div>
+
+        <div class="mock-court">
+          <div class="mock-court-head">
+            <span class="mock-court-name">Court 1</span>
+            <span class="mock-status"><span class="live-dot"></span>In Play &middot; 9-7-2</span>
+          </div>
+          <div class="mock-line winner">
+            <span class="mock-players">Alex M. &amp; Priya K.</span>
+            <span class="mock-score">9</span>
+          </div>
+          <div class="mock-line dim">
+            <span class="mock-players">Marcus T. &amp; Jen L.</span>
+            <span class="mock-score">7</span>
+          </div>
+        </div>
+
+        <div class="mock-court">
+          <div class="mock-court-head">
+            <span class="mock-court-name">Court 2</span>
+            <span class="mock-status final">Final</span>
+          </div>
+          <div class="mock-line winner">
+            <span class="mock-players">David C. &amp; Hannah S.</span>
+            <span class="mock-score">11</span>
+          </div>
+          <div class="mock-line dim">
+            <span class="mock-players">Chris B. &amp; Sam W.</span>
+            <span class="mock-score">8</span>
+          </div>
+        </div>
+
+        <div class="mock-court">
+          <div class="mock-court-head">
+            <span style="font-weight:600; color:var(--ink-secondary);">Sitting Out (Priority R5)</span>
+            <span style="color:var(--green); font-weight:600;">Sat 1 game</span>
+          </div>
+          <div class="mock-line">
+            <span class="mock-players">Sarah Jenkins, Tom Henderson</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-chapters" aria-label="How CourtMix works">
+      <div class="chapter-row">
+        <div>
+          <div class="chapter-num">01</div>
+          <h2 class="chapter-title">Nobody sits out twice in a row.</h2>
+        </div>
+        <div class="chapter-body">
+          <p>
+            Paper brackets break the moment an odd number of players show up or someone leaves after three games. CourtMix tracks historical sit-outs and partner pairs across every round, ensuring resting players automatically jump to top priority in the next draw while avoiding repeat partners.
+          </p>
+          <p>
+            Running a group chat sign-up? Paste a numbered WhatsApp or iMessage list straight into the roster and start Round 1 in five seconds.
+          </p>
+        </div>
+      </div>
+
+      <div class="chapter-row">
+        <div>
+          <div class="chapter-num">02</div>
+          <h2 class="chapter-title">One QR code replaces fourteen people crowding your phone.</h2>
+        </div>
+        <div class="chapter-body">
+          <p>
+            Tap <strong>QR Board</strong> to display a scannable code or print a court-fence sheet. Every other player checks their court assignment and live standings in mobile Safari with zero app install and zero account sign-up.
+          </p>
+          <p>
+            <a href="./board.html">Open the sample live board</a> to see exactly what players see on court.
+          </p>
+        </div>
+      </div>
+
+      <div class="chapter-row">
+        <div>
+          <div class="chapter-num">03</div>
+          <h2 class="chapter-title">Side-out scoring on your wrist.</h2>
+        </div>
+        <div class="chapter-body">
+          <p>
+            Leave your iPhone in your bag during rallies. The standalone Apple Watch companion tracks Pickleball 0-0-2 serving order, server 1 and 2 transitions, win-by-two rules, and fixed-point Padel Americano totals (16, 21, 24, or 32 points) with quick wrist taps and full undo history.
+          </p>
+        </div>
+      </div>
+
+      <div class="chapter-row">
+        <div>
+          <div class="chapter-num">04</div>
+          <h2 class="chapter-title">No accounts. No servers. No tracking.</h2>
+        </div>
+        <div class="chapter-body">
+          <p>
+            Your club roster stays strictly on your device. When you share a live court board link, the bracket snapshot travels inside the URL <code>#</code> fragment, which browsers never transmit to a server. CourtMix qualifies for Apple's strictest Privacy Label: <strong>Data Not Collected</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing-editorial" aria-label="Pricing">
+      <div>
+        <div class="chapter-num">Pricing</div>
+        <h2 class="chapter-title">Pay once, run your group for years.</h2>
+      </div>
+      <div>
+        <div class="price-ledger">
+          <div class="price-row">
+            <div>
+              <div class="price-row-name">Single Court</div>
+              <div class="price-row-desc">1 court, up to 6 active players, Apple Watch scorekeeper, and QR board</div>
+            </div>
+            <div class="price-row-val">Free</div>
+          </div>
+          <div class="price-row">
+            <div>
+              <div class="price-row-name">Lifetime Club Unlock</div>
+              <div class="price-row-desc">1 to 8 courts, up to 32 players, Mexicano mode &amp; Family Sharing. One-time purchase.</div>
+            </div>
+            <div class="price-row-val">$19.99 <span>once</span></div>
+          </div>
+          <div class="price-row">
+            <div>
+              <div class="price-row-name">Annual Season Pass</div>
+              <div class="price-row-desc">Optional yearly access with a 7-day free trial for seasonal leagues</div>
+            </div>
+            <div class="price-row-val">$12.99 <span>/ year</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-meta">
+        <strong>CourtMix</strong>
+        <p>Built independently for pickleball open play and padel Americano organizers. Zero ads, zero data collection.</p>
+      </div>
+      <div class="footer-links">
+        <a href="./board.html">Live Board</a>
+        <a href="./support.html">Support &amp; FAQ</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

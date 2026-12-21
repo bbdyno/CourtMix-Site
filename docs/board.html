@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Live pickleball and padel court scoreboard powered by CourtMix. Zero app download, zero server tracking, instant player lookup.">
+  <title>Live Court Board - CourtMix</title>
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .board-wrap {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+      overflow-x: hidden;
+    }
+
+    .board-header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 16px;
+      margin-bottom: 14px;
+    }
+
+    .board-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .board-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .board-session-name {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      margin: 0 0 2px;
+    }
+
+    .board-round {
+      font-size: clamp(28px, 6vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin: 0;
+    }
+
+    .board-updated {
+      font-size: 13px;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+
+    .demo-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--amber-ink);
+    }
+
+    .demo-banner[hidden] {
+      display: none;
+    }
+
+    .error-banner {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+      color: var(--amber-ink);
+      font-size: 14px;
+    }
+
+    .error-banner strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    /* Find My Name Search & Quick Chips */
+    .finder-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 57px;
+      z-index: 15;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .finder-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+    }
+
+    .finder-clear {
+      background: none;
+      border: none;
+      color: var(--link);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .finder-clear[hidden] {
+      display: none;
+    }
+
+    .finder-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .finder-search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--ink-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .finder-input {
+      width: 100%;
+      padding: 10px 12px 10px 36px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      background: var(--bg);
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .finder-input:focus {
+      border-color: var(--green);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(13, 92, 70, 0.12);
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-top: 10px;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .chip-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .player-chip {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .player-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .player-chip.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .lookup-result {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--green-soft);
+      border: 1px solid #C7E0D5;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .lookup-result.muted {
+      background: var(--surface-muted);
+      border-color: var(--border);
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .lookup-result[hidden] {
+      display: none;
+    }
+
+    /* Section Headings on Board */
+    .board-section-title {
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--ink);
+      margin: 22px 2px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Active Court Cards */
+    .courts-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .court-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .court-card.highlighted {
+      border: 2px solid var(--green);
+      background: #F4FAF7;
+      padding: 15px 17px;
+    }
+
+    .court-card.dimmed {
+      opacity: 0.5;
+    }
+
+    .court-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .court-card.highlighted .court-card-head {
+      border-bottom-color: #C7E0D5;
+    }
+
+    .court-number {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: -0.01em;
+    }
+
+    .court-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .court-status.live {
+      background: var(--green-soft);
+      color: var(--green-live);
+    }
+
+    .court-status.final {
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+    }
+
+    .team-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 6px 0;
+    }
+
+    .team-row + .team-row {
+      border-top: 1px dashed var(--border);
+      margin-top: 2px;
+      padding-top: 8px;
+    }
+
+    .court-card.highlighted .team-row + .team-row {
+      border-top-color: #C7E0D5;
+    }
+
+    .team-names {
+      font-size: 18px;
+      line-height: 1.3;
+      color: var(--ink);
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .team-names .player-match {
+      background: #D7EFE3;
+      color: #083B2C;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .team-row.winner .team-names {
+      font-weight: 700;
+    }
+
+    .team-row.loser .team-names,
+    .team-row.loser .team-score {
+      color: var(--ink-secondary);
+    }
+
+    .team-score {
+      font-size: clamp(32px, 8vw, 40px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      min-width: 48px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* Sitting Out Card */
+    .waiting-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .waiting-card.highlighted {
+      border: 2px solid var(--green);
+      background: #F4FAF7;
+    }
+
+    .waiting-card.dimmed {
+      opacity: 0.5;
+    }
+
+    .waiting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 16px;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .waiting-row:last-child {
+      border-bottom: none;
+    }
+
+    .waiting-row.matched {
+      background: #E2F2EA;
+    }
+
+    .waiting-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .waiting-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      padding: 16px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    /* Collapsible Standings */
+    .standings-details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .standings-details summary {
+      padding: 15px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .standings-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .standings-chevron {
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .standings-details[open] summary {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .standings-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .standings-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      padding: 10px 14px;
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .standings-table th.num,
+    .standings-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .standings-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .standings-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .standings-table tr.matched td {
+      background: #E2F2EA;
+      font-weight: 700;
+    }
+
+    .rank-col {
+      width: 36px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .diff-pos {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .diff-neg {
+      color: #A63636;
+      font-weight: 600;
+    }
+
+    .snapshot-note {
+      margin: 14px 2px 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    /* Viral Conversion Footer Card */
+    .promo-card {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .promo-kicker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .promo-card h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .promo-card p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-secondary);
+    }
+
+    .promo-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .promo-actions .btn {
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .promo-secondary-link {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .promo-secondary-link a {
+      color: var(--ink-secondary);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .finder-card {
+        top: 53px;
+      }
+
+      .team-names {
+        font-size: 16px;
+      }
+
+      .team-score {
+        font-size: 30px;
+        min-width: 42px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html" aria-label="CourtMix Home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="7" fill="#0D5C46"/>
+          <rect x="7" y="9" width="18" height="14" rx="1.5" stroke="#FAF9F6" stroke-width="1.6"/>
+          <line x1="16" y1="9" x2="16" y2="23" stroke="#FAF9F6" stroke-width="1.6"/>
+          <line x1="11.5" y1="9" x2="11.5" y2="23" stroke="#FAF9F6" stroke-width="1" stroke-opacity="0.65"/>
+          <line x1="20.5" y1="9" x2="20.5" y2="23" stroke="#FAF9F6" stroke-width="1" stroke-opacity="0.65"/>
+          <circle cx="22.8" cy="12.6" r="2.1" fill="#F2C94C"/>
+        </svg>
+        <span>CourtMix</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./board.html" aria-current="page">Live Board</a>
+        <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="board-wrap">
+    <div id="error-container" hidden></div>
+
+    <section class="board-header-card" aria-label="Session Header">
+      <div class="board-top-meta">
+        <span class="badge badge-green" id="mode-badge">Pickleball</span>
+        <span class="badge" id="player-count-badge">14 Players</span>
+      </div>
+      <div class="board-title-row">
+        <div>
+          <p class="board-session-name" id="session-title">Saturday Park Open Play</p>
+          <h1 class="board-round tabular" id="round-heading">Round 4</h1>
+        </div>
+        <div class="board-updated tabular" id="updated-time">Updated 9:41 AM</div>
+      </div>
+      <div class="demo-banner" id="demo-banner" hidden>
+        <span><strong>Sample Live Board Preview</strong> &middot; Scan your organizer's QR code to load your court.</span>
+      </div>
+    </section>
+
+    <section class="finder-card" aria-label="Find My Name">
+      <div class="finder-label">
+        <label for="player-search">Find My Name</label>
+        <button type="button" class="finder-clear" id="clear-filter" hidden>Clear</button>
+      </div>
+      <div class="finder-input-wrap">
+        <span class="finder-search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input
+          id="player-search"
+          class="finder-input"
+          type="search"
+          placeholder="Tap a name or type yours (e.g. Priya K.)"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+        >
+      </div>
+      <div class="chip-row" id="player-chips" role="list" aria-label="Quick player filter"></div>
+      <div class="lookup-result" id="lookup-result" hidden aria-live="polite"></div>
+    </section>
+
+    <div class="board-section-title">
+      <span>Active Courts</span>
+      <span class="tabular" id="courts-summary"></span>
+    </div>
+    <section class="courts-stack" id="courts-container" aria-label="Active Courts"></section>
+
+    <div class="board-section-title" id="waiting-heading-row">
+      <span>Sitting Out (Up Next)</span>
+      <span class="tabular" id="waiting-count"></span>
+    </div>
+    <section id="waiting-container" aria-label="Sitting Out Players"></section>
+
+    <div class="board-section-title" id="standings-heading-row">
+      <span>Session Standings</span>
+      <span>W-L &amp; Pt Diff</span>
+    </div>
+    <details class="standings-details" id="standings-details">
+      <summary>
+        <span id="standings-summary-text">View Standings</span>
+        <span class="standings-chevron" id="standings-toggle-label">Show</span>
+      </summary>
+      <div id="standings-container"></div>
+    </details>
+
+    <p class="snapshot-note">
+      Zero-server scoreboard: match data lives solely inside this page's URL link and is never uploaded to any database.
+      Ask your organizer to re-share the QR code after scores update.
+    </p>
+
+    <aside class="promo-card" aria-label="Get CourtMix">
+      <div class="promo-kicker">
+        <svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="7" fill="#0D5C46"/>
+          <rect x="7" y="9" width="18" height="14" rx="1.5" stroke="#FAF9F6" stroke-width="1.8"/>
+          <line x1="16" y1="9" x2="16" y2="23" stroke="#FAF9F6" stroke-width="1.8"/>
+          <circle cx="22.8" cy="12.6" r="2.1" fill="#F2C94C"/>
+        </svg>
+        <span>CourtMix for iPhone &amp; Apple Watch</span>
+      </div>
+      <h2>Run your own pickleball or padel group?</h2>
+      <p>Generate balanced courts in 1 second. No subscription required.</p>
+      <div class="promo-actions">
+        <!-- Update href with numeric App Store ID once created in App Store Connect -->
+        <a class="btn btn-blue" href="https://apps.apple.com/us/app/courtmix" rel="noopener">Get CourtMix on the App Store</a>
+        <div class="promo-secondary-link">
+          Free for 1 court &middot; One-time $19.99 unlock &middot; <a href="./index.html">Learn how it works</a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var SAMPLE_BOARD = {
+        v: 1,
+        t: "Saturday Park Open Play",
+        m: "Pickleball",
+        r: 4,
+        u: "9:41 AM",
+        c: [
+          { n: 1, a: ["Alex M.", "Priya K."], b: ["Marcus T.", "Jen L."], sa: 9, sb: 7, f: 0 },
+          { n: 2, a: ["David C.", "Hannah S."], b: ["Chris B.", "Sam W."], sa: 11, sb: 8, f: 1 },
+          { n: 3, a: ["Leo R.", "Maya N."], b: ["Ben K.", "Chloe P."], sa: 6, sb: 6, f: 0 }
+        ],
+        w: ["Sarah Jenkins", "Tom Henderson"],
+        l: [
+          { p: "David C.", w: 3, l: 1, d: 14 },
+          { p: "Hannah S.", w: 3, l: 1, d: 11 },
+          { p: "Alex M.", w: 2, l: 1, d: 8 },
+          { p: "Priya K.", w: 2, l: 1, d: 6 },
+          { p: "Chris B.", w: 2, l: 2, d: 3 },
+          { p: "Sarah Jenkins", w: 2, l: 1, d: 2 },
+          { p: "Marcus T.", w: 2, l: 1, d: 1 },
+          { p: "Tom Henderson", w: 1, l: 2, d: -2 },
+          { p: "Leo R.", w: 1, l: 2, d: -3 },
+          { p: "Maya N.", w: 1, l: 2, d: -4 },
+          { p: "Jen L.", w: 1, l: 2, d: -6 },
+          { p: "Ben K.", w: 1, l: 2, d: -7 },
+          { p: "Chloe P.", w: 1, l: 2, d: -9 },
+          { p: "Sam W.", w: 1, l: 3, d: -14 }
+        ]
+      };
+
+      var currentBoard = SAMPLE_BOARD;
+      var selectedQuery = "";
+
+      function decodeBase64UrlUtf8(raw) {
+        var cleaned = String(raw || "").trim().replace(/\s+/g, "");
+        if (!cleaned) {
+          throw new Error("Empty board payload");
+        }
+        var b64 = cleaned.replace(/-/g, "+").replace(/_/g, "/");
+        var padLen = b64.length % 4;
+        if (padLen === 2) b64 += "==";
+        else if (padLen === 3) b64 += "=";
+        else if (padLen === 1) throw new Error("Invalid Base64URL length");
+
+        var binary = atob(b64);
+        var bytes = Uint8Array.from(binary, function (ch) {
+          return ch.charCodeAt(0);
+        });
+        var jsonText = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+        return JSON.parse(jsonText);
+      }
+
+      function safeStringArray(val) {
+        if (!Array.isArray(val)) return [];
+        return val.map(function (item) { return String(item || "").trim(); }).filter(Boolean);
+      }
+
+      function normalizeBoard(obj) {
+        if (!obj || typeof obj !== "object") {
+          throw new Error("Payload is not an object");
+        }
+        var courtsRaw = Array.isArray(obj.c) ? obj.c : [];
+        var courts = courtsRaw.map(function (court, idx) {
+          return {
+            n: typeof court.n === "number" ? court.n : idx + 1,
+            a: safeStringArray(court.a),
+            b: safeStringArray(court.b),
+            sa: typeof court.sa === "number" && isFinite(court.sa) ? court.sa : 0,
+            sb: typeof court.sb === "number" && isFinite(court.sb) ? court.sb : 0,
+            f: court.f === 1 || court.f === true ? 1 : 0
+          };
+        });
+
+        var waiting = safeStringArray(obj.w);
+
+        var standingsRaw = Array.isArray(obj.l) ? obj.l : [];
+        var standings = standingsRaw.map(function (row) {
+          return {
+            p: String(row.p || "").trim(),
+            w: typeof row.w === "number" && isFinite(row.w) ? row.w : 0,
+            l: typeof row.l === "number" && isFinite(row.l) ? row.l : 0,
+            d: typeof row.d === "number" && isFinite(row.d) ? row.d : 0
+          };
+        }).filter(function (row) { return Boolean(row.p); });
+
+        return {
+          v: typeof obj.v === "number" ? obj.v : 1,
+          t: String(obj.t || "Open Play Session").trim(),
+          m: String(obj.m || "Pickleball").trim(),
+          r: typeof obj.r === "number" && isFinite(obj.r) ? obj.r : 1,
+          u: String(obj.u || "").trim(),
+          c: courts,
+          w: waiting,
+          l: standings
+        };
+      }
+
+      function collectUniquePlayers(board) {
+        var seen = Object.create(null);
+        var list = [];
+        function add(name) {
+          var key = name.toLowerCase();
+          if (name && !seen[key]) {
+            seen[key] = true;
+            list.push(name);
+          }
+        }
+        board.c.forEach(function (court) {
+          court.a.forEach(add);
+          court.b.forEach(add);
+        });
+        board.w.forEach(add);
+        board.l.forEach(function (row) { add(row.p); });
+        return list.sort(function (a, b) {
+          return a.localeCompare(b);
+        });
+      }
+
+      function matchesQuery(name, query) {
+        if (!query) return false;
+        return name.toLowerCase().indexOf(query.toLowerCase()) !== -1;
+      }
+
+      function createEl(tag, className, text) {
+        var el = document.createElement(tag);
+        if (className) el.className = className;
+        if (text !== undefined && text !== null) el.textContent = String(text);
+        return el;
+      }
+
+      function buildTeamNamesEl(players, query) {
+        var wrap = createEl("div", "team-names");
+        if (!players.length) {
+          wrap.textContent = "TBD";
+          return wrap;
+        }
+        players.forEach(function (name, index) {
+          if (index > 0) {
+            wrap.appendChild(document.createTextNode(" & "));
+          }
+          if (query && matchesQuery(name, query)) {
+            wrap.appendChild(createEl("span", "player-match", name));
+          } else {
+            wrap.appendChild(document.createTextNode(name));
+          }
+        });
+        return wrap;
+      }
+
+      function renderError(message) {
+        var box = document.getElementById("error-container");
+        box.textContent = "";
+        var banner = createEl("div", "error-banner");
+        banner.appendChild(createEl("strong", "", "Could not read that board link"));
+        banner.appendChild(createEl("span", "", message + " Showing the sample live preview instead."));
+        box.appendChild(banner);
+        box.hidden = false;
+      }
+
+      function clearError() {
+        var box = document.getElementById("error-container");
+        box.textContent = "";
+        box.hidden = true;
+      }
+
+      function updateLookupStatus(board, players, query) {
+        var statusBox = document.getElementById("lookup-result");
+        var clearBtn = document.getElementById("clear-filter");
+        var q = query.trim();
+
+        if (!q) {
+          statusBox.hidden = true;
+          clearBtn.hidden = true;
+          return;
+        }
+        clearBtn.hidden = false;
+
+        var hits = [];
+        board.c.forEach(function (court) {
+          var matchedA = court.a.filter(function (p) { return matchesQuery(p, q); });
+          var matchedB = court.b.filter(function (p) { return matchesQuery(p, q); });
+          var allMatched = matchedA.concat(matchedB);
+          if (allMatched.length) {
+            var stateLabel = court.f === 1 ? "Final" : "In Play";
+            hits.push(allMatched.join(", ") + " on Court " + court.n + " (" + stateLabel + ")");
+          }
+        });
+        var waitingHits = board.w.filter(function (p) { return matchesQuery(p, q); });
+        if (waitingHits.length) {
+          hits.push(waitingHits.join(", ") + " - Sitting Out (Up Next)");
+        }
+
+        statusBox.hidden = false;
+        if (hits.length) {
+          statusBox.className = "lookup-result";
+          statusBox.textContent = hits.join(" | ");
+        } else {
+          var inStandings = players.filter(function (p) { return matchesQuery(p, q); });
+          statusBox.className = "lookup-result muted";
+          if (inStandings.length) {
+            statusBox.textContent = inStandings.join(", ") + " is in standings but not listed on an active court this round.";
+          } else {
+            statusBox.textContent = "No player matched \"" + q + "\". Check spelling or clear filter.";
+          }
+        }
+      }
+
+      function renderChips(players, query) {
+        var row = document.getElementById("player-chips");
+        row.textContent = "";
+        var qLower = query.trim().toLowerCase();
+
+        players.forEach(function (name) {
+          var btn = createEl("button", "player-chip", name);
+          btn.type = "button";
+          btn.setAttribute("role", "listitem");
+          if (qLower && name.toLowerCase() === qLower) {
+            btn.classList.add("active");
+            btn.setAttribute("aria-pressed", "true");
+          } else {
+            btn.setAttribute("aria-pressed", "false");
+          }
+          btn.addEventListener("click", function () {
+            var input = document.getElementById("player-search");
+            if (selectedQuery.trim().toLowerCase() === name.toLowerCase()) {
+              selectedQuery = "";
+              input.value = "";
+            } else {
+              selectedQuery = name;
+              input.value = name;
+            }
+            renderBoardView(currentBoard);
+            var firstHit = document.querySelector(".court-card.highlighted, .waiting-card.highlighted");
+            if (firstHit && selectedQuery) {
+              firstHit.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+          });
+          row.appendChild(btn);
+        });
+      }
+
+      function renderBoardView(board) {
+        var q = selectedQuery.trim();
+        var players = collectUniquePlayers(board);
+
+        document.getElementById("mode-badge").textContent = board.m || "Pickleball";
+        document.getElementById("player-count-badge").textContent =
+          players.length + (players.length === 1 ? " Player" : " Players");
+        document.getElementById("session-title").textContent = board.t || "Open Play Session";
+        document.getElementById("round-heading").textContent = "Round " + board.r;
+        document.getElementById("updated-time").textContent = board.u ? "Updated " + board.u : "Snapshot";
+        document.title = "Round " + board.r + " - " + (board.t || "Live Court Board") + " | CourtMix";
+
+        renderChips(players, q);
+        updateLookupStatus(board, players, q);
+
+        // Active Courts
+        var courtsContainer = document.getElementById("courts-container");
+        courtsContainer.textContent = "";
+        var liveCount = board.c.filter(function (c) { return c.f !== 1; }).length;
+        document.getElementById("courts-summary").textContent =
+          board.c.length + (board.c.length === 1 ? " Court" : " Courts") +
+          (liveCount > 0 ? " (" + liveCount + " live)" : " (all final)");
+
+        if (!board.c.length) {
+          courtsContainer.appendChild(createEl("div", "empty-state", "No active courts in this round snapshot."));
+        } else {
+          var anyCourtHit = false;
+          var anyWaitHit = q ? board.w.some(function (p) { return matchesQuery(p, q); }) : false;
+          board.c.forEach(function (court) {
+            var hit = q
+              ? court.a.concat(court.b).some(function (p) { return matchesQuery(p, q); })
+              : false;
+            if (hit) anyCourtHit = true;
+          });
+
+          board.c.forEach(function (court) {
+            var card = createEl("article", "court-card");
+            var hit = q
+              ? court.a.concat(court.b).some(function (p) { return matchesQuery(p, q); })
+              : false;
+            if (q) {
+              if (hit) card.classList.add("highlighted");
+              else if (anyCourtHit || anyWaitHit) card.classList.add("dimmed");
+            }
+
+            var head = createEl("div", "court-card-head");
+            head.appendChild(createEl("span", "court-number", "Court " + court.n));
+            var status = createEl("span", "court-status " + (court.f === 1 ? "final" : "live"));
+            if (court.f !== 1) {
+              status.appendChild(createEl("span", "live-dot"));
+              status.appendChild(document.createTextNode("In Play"));
+            } else {
+              status.textContent = "Final";
+            }
+            head.appendChild(status);
+            card.appendChild(head);
+
+            var aWon = court.f === 1 && court.sa > court.sb;
+            var bWon = court.f === 1 && court.sb > court.sa;
+
+            var rowA = createEl("div", "team-row" + (aWon ? " winner" : bWon ? " loser" : ""));
+            rowA.appendChild(buildTeamNamesEl(court.a, q));
+            rowA.appendChild(createEl("div", "team-score", court.sa));
+            card.appendChild(rowA);
+
+            var rowB = createEl("div", "team-row" + (bWon ? " winner" : aWon ? " loser" : ""));
+            rowB.appendChild(buildTeamNamesEl(court.b, q));
+            rowB.appendChild(createEl("div", "team-score", court.sb));
+            card.appendChild(rowB);
+
+            courtsContainer.appendChild(card);
+          });
+        }
+
+        // Sitting Out (Up Next)
+        var waitingHeadingRow = document.getElementById("waiting-heading-row");
+        var waitingContainer = document.getElementById("waiting-container");
+        waitingContainer.textContent = "";
+
+        if (!board.w.length) {
+          waitingHeadingRow.hidden = false;
+          document.getElementById("waiting-count").textContent = "0 waiting";
+          waitingContainer.appendChild(createEl("div", "empty-state", "Everyone is assigned to a court this round."));
+        } else {
+          waitingHeadingRow.hidden = false;
+          document.getElementById("waiting-count").textContent =
+            board.w.length + (board.w.length === 1 ? " player" : " players");
+          var waitCard = createEl("div", "waiting-card");
+          var waitHit = q ? board.w.some(function (p) { return matchesQuery(p, q); }) : false;
+          var courtHit = q
+            ? board.c.some(function (court) {
+                return court.a.concat(court.b).some(function (p) { return matchesQuery(p, q); });
+              })
+            : false;
+
+          if (q) {
+            if (waitHit) waitCard.classList.add("highlighted");
+            else if (courtHit) waitCard.classList.add("dimmed");
+          }
+
+          board.w.forEach(function (name) {
+            var row = createEl("div", "waiting-row" + (q && matchesQuery(name, q) ? " matched" : ""));
+            row.appendChild(createEl("span", "waiting-name", name));
+            row.appendChild(createEl("span", "waiting-tag", "Guaranteed next round"));
+            waitCard.appendChild(row);
+          });
+          waitingContainer.appendChild(waitCard);
+        }
+
+        // Collapsible Standings
+        var standingsHeadingRow = document.getElementById("standings-heading-row");
+        var standingsDetails = document.getElementById("standings-details");
+        var standingsContainer = document.getElementById("standings-container");
+        standingsContainer.textContent = "";
+
+        if (!board.l.length) {
+          standingsHeadingRow.hidden = true;
+          standingsDetails.hidden = true;
+        } else {
+          standingsHeadingRow.hidden = false;
+          standingsDetails.hidden = false;
+          var sorted = board.l.slice().sort(function (a, b) {
+            if (b.w !== a.w) return b.w - a.w;
+            if (b.d !== a.d) return b.d - a.d;
+            if (a.l !== b.l) return a.l - b.l;
+            return a.p.localeCompare(b.p);
+          });
+
+          document.getElementById("standings-summary-text").textContent =
+            "Session Standings (" + sorted.length + " players)";
+
+          var table = createEl("table", "standings-table");
+          var thead = document.createElement("thead");
+          var headRow = document.createElement("tr");
+          headRow.appendChild(createEl("th", "rank-col", "#"));
+          headRow.appendChild(createEl("th", "", "Player"));
+          headRow.appendChild(createEl("th", "num", "W-L"));
+          headRow.appendChild(createEl("th", "num", "Pt Diff"));
+          thead.appendChild(headRow);
+          table.appendChild(thead);
+
+          var tbody = document.createElement("tbody");
+          sorted.forEach(function (entry, idx) {
+            var tr = createEl("tr", q && matchesQuery(entry.p, q) ? "matched" : "");
+            tr.appendChild(createEl("td", "rank-col tabular", idx + 1));
+            tr.appendChild(createEl("td", "", entry.p));
+            tr.appendChild(createEl("td", "num", entry.w + "-" + entry.l));
+            var diffText = entry.d > 0 ? "+" + entry.d : String(entry.d);
+            var diffClass = "num " + (entry.d > 0 ? "diff-pos" : entry.d < 0 ? "diff-neg" : "");
+            tr.appendChild(createEl("td", diffClass, diffText));
+            tbody.appendChild(tr);
+          });
+          table.appendChild(tbody);
+          standingsContainer.appendChild(table);
+        }
+      }
+
+      function loadFromHash() {
+        var rawHash = window.location.hash ? window.location.hash.slice(1) : "";
+        var demoBanner = document.getElementById("demo-banner");
+
+        if (!rawHash) {
+          clearError();
+          currentBoard = SAMPLE_BOARD;
+          demoBanner.hidden = false;
+          renderBoardView(currentBoard);
+          return;
+        }
+
+        try {
+          var decoded = decodeBase64UrlUtf8(rawHash);
+          currentBoard = normalizeBoard(decoded);
+          clearError();
+          demoBanner.hidden = true;
+          renderBoardView(currentBoard);
+        } catch (err) {
+          currentBoard = SAMPLE_BOARD;
+          demoBanner.hidden = false;
+          renderError("The URL fragment appears incomplete or corrupted.");
+          renderBoardView(currentBoard);
+        }
+      }
+
+      var searchInput = document.getElementById("player-search");
+      searchInput.addEventListener("input", function () {
+        selectedQuery = searchInput.value;
+        renderBoardView(currentBoard);
+      });
+
+      document.getElementById("clear-filter").addEventListener("click", function () {
+        selectedQuery = "";
+        searchInput.value = "";
+        renderBoardView(currentBoard);
+        searchInput.focus();
+      });
+
+      var standingsDetailsEl = document.getElementById("standings-details");
+      standingsDetailsEl.addEventListener("toggle", function () {
+        document.getElementById("standings-toggle-label").textContent =
+          standingsDetailsEl.open ? "Hide" : "Show";
+      });
+
+      window.addEventListener("hashchange", function () {
+        selectedQuery = "";
+        searchInput.value = "";
+        loadFromHash();
+      });
+
+      loadFromHash();
+    })();
+  </script>
+</body>
+</html>
