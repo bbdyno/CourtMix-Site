@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-itunes-app" content="app-id=6850058558">
+  <title>Free Pickleball Round Robin &amp; Padel Americano Generator (4-16 Players) - CourtMix</title>
+  <meta name="description" content="Instant free pickleball round robin and padel Americano bracket generator for 4 to 16 players across 1 to 4 courts. Paste a WhatsApp roster, balance sit-outs, and open in CourtMix for iPhone &amp; Apple Watch.">
+  <link rel="canonical" href="https://bbdyno.github.io/CourtMix-Site/generator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Pickleball Round Robin &amp; Padel Americano Generator - CourtMix">
+  <meta property="og:description" content="Paste 4-16 player names and build balanced rotating-partner rounds with fair sit-out priority in 1 second. Zero login, 100% browser-local.">
+  <meta property="og:url" content="https://bbdyno.github.io/CourtMix-Site/generator.html">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "CourtMix Free Pickleball Round Robin & Padel Americano Generator",
+    "url": "https://bbdyno.github.io/CourtMix-Site/generator.html",
+    "applicationCategory": "SportsApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    .gen-wrap { max-width: 960px; margin: 0 auto; padding: 36px 20px 64px; }
+    .gen-hero h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 12px; }
+    .gen-hero p { font-size: 16px; color: var(--ink-secondary); max-width: 660px; margin: 0 0 24px; line-height: 1.55; }
+    .gen-grid { display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: start; }
+    .gen-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .gen-field { margin-bottom: 14px; }
+    .gen-field label { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+    .gen-textarea { width: 100%; min-height: 185px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font: inherit; font-size: 14px; line-height: 1.45; resize: vertical; box-sizing: border-box; }
+    .gen-select { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 10px; font: inherit; font-size: 14px; background: #fff; }
+    .round-box { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; background: #fff; }
+    .round-title { font-size: 17px; font-weight: 700; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; }
+    .court-item { padding: 10px 12px; border-radius: 9px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; }
+    .court-tag { font-weight: 700; color: #0D5C46; white-space: nowrap; }
+    .sit-note { font-size: 13px; color: var(--ink-secondary); margin-top: 8px; }
+    .upsell-strip { margin-top: 22px; padding: 20px; border-radius: 14px; background: #0D5C46; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .upsell-strip h2 { margin: 0 0 4px; font-size: 19px; color: #fff; }
+    .upsell-strip p { margin: 0; font-size: 14px; opacity: 0.9; max-width: 540px; }
+    .btn-white { display: inline-block; background: #fff; color: #0D5C46; font-weight: 700; font-size: 14px; padding: 11px 18px; border-radius: 10px; text-decoration: none; white-space: nowrap; }
+    .seo-faq { margin-top: 42px; border-top: 1px solid var(--border); padding-top: 28px; }
+    .seo-faq h2 { font-size: 21px; margin: 0 0 14px; }
+    .seo-faq h3 { font-size: 16px; margin: 18px 0 6px; }
+    .seo-faq p { font-size: 15px; color: var(--ink-secondary); line-height: 1.6; margin: 0; }
+    @media (max-width: 780px) { .gen-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#0D5C46"/>
+          <rect x="6" y="5" width="20" height="22" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+          <line x1="5" y1="16" x2="27" y2="16" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="23.5" cy="8.2" r="3.4" fill="#EAB308"/>
+        </svg>
+        <span>CourtMix</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./index.html">Overview</a>
+        <a href="./generator.html" aria-current="page">Free Generator</a>
+        <a href="./board.html">Live Board Demo</a>
+        <a href="https://apps.apple.com/us/app/courtmix-pickleball-bracket/id6850058558">App Store</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="gen-wrap">
+    <section class="gen-hero">
+      <h1>Free Pickleball Round Robin &amp; Padel Americano Generator</h1>
+      <p>Paste your WhatsApp, GroupMe, or text signup list below to generate rotating-partner doubles courts with guaranteed fair sit-out priority. Runs 100% locally in your browser with zero login.</p>
+    </section>
+
+    <section class="gen-grid">
+      <div class="gen-card">
+        <div class="gen-field">
+          <label for="roster-input">Players (1 per line - numbered lists auto-cleaned)</label>
+          <textarea id="roster-input" class="gen-textarea">1. Alex M.
+2. Priya K.
+3. Marcus T.
+4. Jen L.
+5. David C.
+6. Hannah S.
+7. Chris B.
+8. Sam W.
+9. Olivia R.
+10. Noah P.</textarea>
+        </div>
+        <div class="gen-field">
+          <label for="court-count">Available Courts</label>
+          <select id="court-count" class="gen-select">
+            <option value="1">1 Court (4 playing + sit-outs)</option>
+            <option value="2" selected>2 Courts (8 playing + sit-outs)</option>
+            <option value="3">3 Courts (12 playing + sit-outs)</option>
+            <option value="4">4 Courts (16 playing + sit-outs)</option>
+          </select>
+        </div>
+        <div class="gen-field">
+          <label for="round-count">Rounds to Preview</label>
+          <select id="round-count" class="gen-select">
+            <option value="3">3 Rounds</option>
+            <option value="4" selected>4 Rounds</option>
+            <option value="6">6 Rounds</option>
+          </select>
+        </div>
+        <button id="btn-generate" class="btn btn-primary" style="width:100%; cursor:pointer; border:none;">Generate Balanced Rounds</button>
+      </div>
+
+      <div>
+        <div id="output-rounds"></div>
+
+        <div class="upsell-strip">
+          <div>
+            <h2>Running live open play on the court?</h2>
+            <p>Get the native CourtMix iPhone + Apple Watch app for live QR fence scoreboards (no install for the other players), mid-session late arrivals, Mexicano standings, and Watch 0-0-2 side-out scoring. Free forever on 1 court.</p>
+          </div>
+          <a class="btn-white" href="https://apps.apple.com/us/app/courtmix-pickleball-bracket/id6850058558">Get CourtMix Free on iOS</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="seo-faq">
+      <h2>How Rotating-Partner Round Robin &amp; Padel Americano Scheduling Works</h2>
+      <h3>How do you run a pickleball round robin with an odd number of players (5, 6, 7, 9, 10, 11, 13, 14)?</h3>
+      <p>Traditional printable PDF charts fail whenever 9, 10, or 14 players show up or someone arrives 15 minutes late. CourtMix tracks cumulative sit-outs for every player so anyone who rests in Round 1 automatically receives top priority to enter Court 1 in Round 2 - nobody ever sits out back-to-back rounds.</p>
+      <h3>What is the difference between Pickleball Round Robin, Padel Americano, and Mexicano?</h3>
+      <p>In rotating-partner Round Robin and Padel Americano, every individual earns their own points while rotating teammates and opponents to avoid repeat partnerships. In Mexicano mode (included in CourtMix for iOS), each new round dynamically pairs #1 &amp; #4 vs #2 &amp; #3 on the live leaderboard for tighter, more competitive games.</p>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+    var rosterEl = document.getElementById('roster-input');
+    var courtsEl = document.getElementById('court-count');
+    var roundsEl = document.getElementById('round-count');
+    var outEl = document.getElementById('output-rounds');
+
+    function parseNames(raw) {
+      return raw.split(/\r?\n/).map(function (line) {
+        return line
+          .replace(/^[-*•·]\s*\[[xX ]\]\s*/, '')
+          .replace(/^(?:#\d+[\.\)\:\-\s]+|\d+\s*[\.\)\:\-]\s*)/, '')
+          .replace(/^[-*•·✓✔✅]+\s*/, '')
+          .trim();
+      }).filter(Boolean).slice(0, 20);
+    }
+
+    function pairKey(a, b) {
+      return a < b ? a + '|' + b : b + '|' + a;
+    }
+
+    function generate() {
+      var names = parseNames(rosterEl.value);
+      if (names.length < 4) {
+        outEl.innerHTML = '<div class="round-box">Enter at least 4 player names to build doubles courts.</div>';
+        return;
+      }
+      var maxCourts = Math.min(parseInt(courtsEl.value, 10) || 1, Math.floor(names.length / 4));
+      var totalRounds = parseInt(roundsEl.value, 10) || 4;
+      var sitCounts = {};
+      var lastSat = {};
+      var partnerHist = {};
+      names.forEach(function (n) { sitCounts[n] = 0; lastSat[n] = -9; });
+
+      var html = '';
+      for (var r = 1; r <= totalRounds; r++) {
+        var activeSlots = maxCourts * 4;
+        var sorted = names.slice().sort(function (a, b) {
+          var aJustSat = lastSat[a] === r - 1 ? 1 : 0;
+          var bJustSat = lastSat[b] === r - 1 ? 1 : 0;
+          if (aJustSat !== bJustSat) return bJustSat - aJustSat;
+          if (sitCounts[a] !== sitCounts[b]) return sitCounts[a] - sitCounts[b];
+          return ((names.indexOf(a) + r * 3) % names.length) - ((names.indexOf(b) + r * 3) % names.length);
+        });
+
+        var playing = sorted.slice(0, activeSlots);
+        var sitting = sorted.slice(activeSlots);
+        sitting.forEach(function (s) { sitCounts[s] += 1; lastSat[s] = r; });
+
+        // Greedy low-repeat partner pairing
+        var pool = playing.slice();
+        var teams = [];
+        while (pool.length >= 2) {
+          var p1 = pool.shift();
+          var bestIdx = 0;
+          var bestCost = Infinity;
+          for (var i = 0; i < pool.length; i++) {
+            var k = pairKey(p1, pool[i]);
+            var cost = partnerHist[k] || 0;
+            if (cost < bestCost) { bestCost = cost; bestIdx = i; }
+          }
+          var p2 = pool.splice(bestIdx, 1)[0];
+          var pk = pairKey(p1, p2);
+          partnerHist[pk] = (partnerHist[pk] || 0) + 1;
+          teams.push([p1, p2]);
+        }
+
+        html += '<div class="round-box"><div class="round-title"><span>Round ' + r + '</span><span style="font-size:12px;font-weight:500;color:#666;">' + maxCourts + ' Court' + (maxCourts > 1 ? 's' : '') + ' · ' + names.length + ' Players</span></div>';
+        for (var c = 0; c < maxCourts; c++) {
+          var tA = teams[c * 2];
+          var tB = teams[c * 2 + 1];
+          html += '<div class="court-item"><span class="court-tag">Court ' + (c + 1) + '</span><span><strong>' + tA[0] + ' &amp; ' + tA[1] + '</strong> vs <strong>' + tB[0] + ' &amp; ' + tB[1] + '</strong></span></div>';
+        }
+        if (sitting.length > 0) {
+          html += '<div class="sit-note">Sitting Out (Priority Round ' + (r + 1) + '): <strong>' + sitting.join(', ') + '</strong></div>';
+        }
+        html += '</div>';
+      }
+      outEl.innerHTML = html;
+    }
+
+    document.getElementById('btn-generate').addEventListener('click', generate);
+    generate();
+  })();
+  </script>
+</body>
+</html>
